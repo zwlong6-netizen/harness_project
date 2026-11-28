@@ -10,7 +10,7 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [S3, S4, S5-rework, S6-rework]
 depends-on:
-  - harness-conf/skills/developer/implementation-checklist.md
+  - .codebuddy/skills/implementation-checklist/SKILL.md
 ---
 
 # developer · 缺陷修复闭环 SOP v1.0.0

@@ -10,13 +10,13 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [S3, S5, G3]
 depends-on:
-  - harness-conf/skills/solution-architect/ddd-oop-fusion-design.md
-  - harness-conf/skills/solution-architect/tech-stack-baseline.md
-  - harness-conf/skills/solution-architect/design-handoff-to-developer.md
-  - harness-conf/skills/developer/implementation-checklist.md
-  - harness-conf/rules/01-stage-entry-exit.md
-  - harness-conf/rules/02-deliverables.md
-  - harness-conf/rules/03-role-mapping.md
+  - .codebuddy/skills/ddd-oop-fusion-design/SKILL.md
+  - .codebuddy/skills/tech-stack-baseline/SKILL.md
+  - .codebuddy/skills/design-handoff-to-developer/SKILL.md
+  - .codebuddy/skills/implementation-checklist/SKILL.md
+  - .codebuddy/rules/01-stage-entry-exit.md
+  - .codebuddy/rules/02-deliverables.md
+  - .codebuddy/rules/03-role-mapping.md
 ---
 
 # 开发 · 上游把关 + DDD+OOP 落地 · v1.0.0

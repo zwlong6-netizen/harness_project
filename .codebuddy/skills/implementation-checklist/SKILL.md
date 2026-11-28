@@ -10,10 +10,10 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [S3, S4, S5, G3]
 depends-on:
-  - harness-conf/skills/solution-architect/tech-stack-baseline.md
-  - harness-conf/skills/solution-architect/ddd-oop-fusion-design.md
-  - harness-conf/skills/developer/upstream-gatekeeping-and-ddd-oop-landing.md
-  - harness-conf/skills/developer/java-code-commenting-standard.md
+  - .codebuddy/skills/tech-stack-baseline/SKILL.md
+  - .codebuddy/skills/ddd-oop-fusion-design/SKILL.md
+  - .codebuddy/skills/upstream-gatekeeping-and-ddd-oop-landing/SKILL.md
+  - .codebuddy/skills/java-code-commenting-standard/SKILL.md
 ---
 
 # developer · 实现自检清单 v1.0.0

@@ -12,7 +12,7 @@ applies-to:
   - corebanking-* 全部业务模块
   - 横切模块中对外暴露 Service 的部分（如 auth）
 depends-on:
-  - harness-conf/skills/solution-architect/tech-stack-baseline.md
+  - .codebuddy/skills/tech-stack-baseline/SKILL.md
 ---
 
 # Service 接口与实现分离规范 v1.0.0

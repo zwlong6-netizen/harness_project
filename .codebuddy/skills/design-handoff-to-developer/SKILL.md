@@ -10,7 +10,7 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [S2, G2, S3-entry]
 depends-on:
-  - harness-conf/rules/02-deliverables.md
+  - .codebuddy/rules/02-deliverables.md
 ---
 
 # solution-architect · 设计定稿与开发对齐 SOP v1.0.0
@@ -56,9 +56,9 @@ flowchart TD
 | 4 | **事务边界** | `@Transactional` 挂哪一层、传播行为、锁粒度 | solution-architect |
 | 5 | **异常处理约定** | 全局异常处理器是否开启、对外响应体字段、`ex.getMessage()` 是否暴露、日志记录规范 | solution-architect |
 | 6 | **在线接口文档** | SpringDoc OpenAPI 依赖已引入、Controller 注解规范（`@Tag`/`@Operation`/`@Schema`/`@Parameter`）、生产 Profile 关闭策略、在线文档与设计文档一致性校验方式 | solution-architect |
-| 7 | **领域模型落地**（DDD+OOP） | 聚合根行为方法签名 vs 不变式、值对象 record 定义、仓储接口方法、领域服务职责边界、DO ↔ 领域对象转换规则。参见 `harness-conf/skills/solution-architect/ddd-oop-fusion-design.md §4 第二步/第四步` | solution-architect |
-| 8 | **四层架构包结构**（DDD+OOP） | Interface / Application / Domain / Infrastructure 四层包名、依赖方向、跨层转换规则（DTO / Assembler / Converter）。参见 `harness-conf/skills/solution-architect/ddd-oop-fusion-design.md §3.3` 和 `harness-conf/skills/solution-architect/tech-stack-baseline.md §2.3` | solution-architect |
-| 9 | **持久层选型**（MyBatis 强制） | DAO/Infrastructure 层**必须且只能**使用 MyBatis（接口 + XML），严禁 JPA / Hibernate / Spring Data JDBC。Mapper 接口 + XML 规范、DO ↔ Domain 转换规则。参见 `harness-conf/skills/developer/dao-mybatis-spec.md` 和 `harness-conf/skills/solution-architect/tech-stack-baseline.md §1 禁止项` | solution-architect |
+| 7 | **领域模型落地**（DDD+OOP） | 聚合根行为方法签名 vs 不变式、值对象 record 定义、仓储接口方法、领域服务职责边界、DO ↔ 领域对象转换规则。参见 `.codebuddy/skills/ddd-oop-fusion-design/SKILL.md §4 第二步/第四步` | solution-architect |
+| 8 | **四层架构包结构**（DDD+OOP） | Interface / Application / Domain / Infrastructure 四层包名、依赖方向、跨层转换规则（DTO / Assembler / Converter）。参见 `.codebuddy/skills/ddd-oop-fusion-design/SKILL.md §3.3` 和 `.codebuddy/skills/tech-stack-baseline/SKILL.md §2.3` | solution-architect |
+| 9 | **持久层选型**（MyBatis 强制） | DAO/Infrastructure 层**必须且只能**使用 MyBatis（接口 + XML），严禁 JPA / Hibernate / Spring Data JDBC。Mapper 接口 + XML 规范、DO ↔ Domain 转换规则。参见 `.codebuddy/skills/dao-mybatis-spec/SKILL.md` 和 `.codebuddy/skills/tech-stack-baseline/SKILL.md §1 禁止项` | solution-architect |
 
 **任一项出现分歧不能在对齐会议内收敛 → 暂停 S3 派发，回退到 S1/S2 修订。**
 

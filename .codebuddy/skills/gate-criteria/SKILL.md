@@ -10,7 +10,7 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [G1, G2, G3, G4]
 depends-on:
-  - harness-conf/rules/01-stage-entry-exit.md
+  - .codebuddy/rules/01-stage-entry-exit.md
 ---
 
 # gate-reviewer · 各阶段门禁准出标准 v1.0.0

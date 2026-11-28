@@ -10,8 +10,8 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [S3, S4, S5, G3]
 depends-on:
-  - harness-conf/skills/developer/implementation-checklist.md §3
-  - harness-conf/rules/08-deliverable-verification.md
+  - .codebuddy/skills/implementation-checklist/SKILL.md §3
+  - .codebuddy/rules/08-deliverable-verification.md
 ---
 
 # developer · 单元测试编写规范 v1.0.0

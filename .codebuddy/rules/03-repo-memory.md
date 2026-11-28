@@ -1,14 +1,16 @@
 ---
-description: 仓库级单一真源记忆与历史踩坑经验参考规范
-alwaysApply: false
+description: 仓库级长期记忆、用户纠偏沉淀与规则自维护协议
+alwaysApply: true
 ---
 
-# 仓库级长期记忆规范
+# 记忆与规则自维护协议
 
-当进行架构重构、模块迁移或排查历史疑难问题时，应主动检索并参考以下目录：
-- `docs/requirements/`：历史业务需求与 PRD 背景
-- `docs/design/`：历史技术方案、接口契约与数据库设计
-- `docs/reviews/`：历史代码审查关注点与反模式记录
-- `docs/testing/`：历史测试基线与回归用例说明
-
-若在研发过程中发现新的共性踩坑点（如协议限制、环境兼容、并发锁、内存泄漏等），应在总结时提炼并追加沉淀到文档中，避免后续迭代重复踩坑。
+1. **会话启动必读**：
+   - 主指挥官（刘备）每次新会话启动时，优先读取 `.codebuddy/MEMORY.md`、`docs/status/progress.md` 与 `CHANGELOG.md` 获取完整上下文。
+2. **自动触发沉淀（Auto-Memory）**：
+   - 一旦用户在对话中说出**“记住 xxx”**、**“以后都按 xxx 来”**、**“写进规则/记忆”**或**纠正了 Agent 的做法**，主指挥官必须立即分类落盘：
+     - **用户偏好 / 踩坑教训 / 临时约定** ➔ 追加写入 `.codebuddy/MEMORY.md`（标注日期）；
+     - **硬性流程 / 技术规范 / 角色边界** ➔ 更新或新增 `.codebuddy/rules/` 下对应文件（或 `AGENTS.md`）；
+     - **阶段进度 / 门禁结论** ➔ 按 append-only YAML 追加写入 `docs/status/progress.md`。
+3. **落盘后反馈**：
+   - 写入完成后，向用户明确告知已更新的文件路径与摘要；若改动了 `.codebuddy/rules/` 或 `agents/`，提醒用户“新开对话将全量生效”，并按 Git 铁律请示是否提交。

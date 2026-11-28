@@ -15,7 +15,7 @@ applies-to: [S2, S3, G2, S5, G3]
 
 > 本文档是 **项目级 skill**，不是流程 rule。约束的是"**怎么做**"（本项目的技术选型与分层落地），不约束"**必须做什么流程**"。
 >
-> 与 `harness-conf/rules/*` 的关系：本 skill 通过 **G2 评审点** 与 rules 衔接（`01-stage-entry-exit.md §S2 准出 · 第 3 条`），rules 负责"是否有选型依据"的元约束，本 skill 负责"本项目选型的具体结果"。
+> 与 `.codebuddy/rules/*` 的关系：本 skill 通过 **G2 评审点** 与 rules 衔接（`01-stage-entry-exit.md §S2 准出 · 第 3 条`），rules 负责"是否有选型依据"的元约束，本 skill 负责"本项目选型的具体结果"。
 >
 > 偏离本基线 **不违反 rules**，但必须在 S2 设计文档中显式声明"基线偏离 + 理由"，由 `gate-reviewer` 在 G2 单独审议。
 
@@ -40,13 +40,13 @@ applies-to: [S2, S3, G2, S5, G3]
 > - **其他 ORM（Hibernate / JPA / Spring Data JDBC / Spring Data JPA）——DAO/Infrastructure 层必须且只能使用 MyBatis，此为项目级硬约束，不可偏离**
 > - 非 H2 的持久化数据库（MySQL / PostgreSQL / Oracle）
 >
-> **JPA/Hibernate 绝对禁令**：本项目 DAO/Infrastructure 层**严禁**使用任何 JPA 相关注解（`@Entity` / `@Table` / `@Column` / `@Id` / `@GeneratedValue`）和接口（`JpaRepository` / `CrudRepository` / `EntityManager`）。所有数据库访问必须且只能通过 MyBatis Mapper（接口 + XML）实现。违反此禁令的代码提交一律 **Reject**。详见 `harness-conf/skills/developer/dao-mybatis-spec.md`。
+> **JPA/Hibernate 绝对禁令**：本项目 DAO/Infrastructure 层**严禁**使用任何 JPA 相关注解（`@Entity` / `@Table` / `@Column` / `@Id` / `@GeneratedValue`）和接口（`JpaRepository` / `CrudRepository` / `EntityManager`）。所有数据库访问必须且只能通过 MyBatis Mapper（接口 + XML）实现。违反此禁令的代码提交一律 **Reject**。详见 `.codebuddy/skills/dao-mybatis-spec/SKILL.md`。
 
 ---
 
 ## 2. 分层架构基线（MUST）
 
-> **v1.0.0 升级说明**：从原来的贫血三层（Controller → Service → Dao）升级为 DDD 四层架构（Interface → Application → Domain → Infrastructure），配合 `harness-conf/skills/solution-architect/ddd-oop-fusion-design.md §3` 落地。
+> **v1.0.0 升级说明**：从原来的贫血三层（Controller → Service → Dao）升级为 DDD 四层架构（Interface → Application → Domain → Infrastructure），配合 `.codebuddy/skills/ddd-oop-fusion-design/SKILL.md §3` 落地。
 >
 > 核心变化：原 Service 层的业务逻辑**下沉到 Domain 层的聚合根和领域服务**，Application 层只保留用例编排。
 

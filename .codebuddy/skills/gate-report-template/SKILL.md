@@ -10,7 +10,7 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [G1, G2, G3, G4]
 depends-on:
-  - harness-conf/skills/gate-reviewer/gate-criteria.md
+  - .codebuddy/skills/gate-criteria/SKILL.md
 ---
 
 # gate-reviewer · 门禁评审报告输出模板 v1.0.0

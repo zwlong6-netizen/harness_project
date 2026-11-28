@@ -1,0 +1,32 @@
+# macOS / IDE
+.DS_Store
+*.swp
+*.swo
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+
+# Frontend (Vue 3 / Node / Vite)
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+coverage/
+
+# Backend (JDK 17 / Maven / Spring Microservices)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+logs/
+*.log
+*.jar
+*.war
+*.ear

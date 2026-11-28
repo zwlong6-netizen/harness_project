@@ -12,7 +12,7 @@ applies-to: [S5, G3]
 source-of-truth:
   - docs/reviews/code/S5-code-review-2026-04-25.md
   - docs/reviews/code/S5-code-review-2026-04-25-retry1.md
-  - harness-conf/rules/03-role-mapping.md §2.4
+  - .codebuddy/rules/03-role-mapping.md §2.4
 ---
 
 # code-review 报告输出规范 v1.0.0
@@ -200,7 +200,7 @@ entry_id: <任务ID>
 
 | 阶段 | 衔接方式 |
 |------|---------|
-| S3/S4 编码 | developer 按 `harness-conf/skills/developer/implementation-checklist.md` 自检 |
+| S3/S4 编码 | developer 按 `.codebuddy/skills/implementation-checklist/SKILL.md` 自检 |
 | S5 评审 | 本 skill 作为 code-reviewer 主参考 |
 | G3 高档 | gate-reviewer 按 §3 报告结构逐段核对，重点校验 §0 声明 |
 | 下迭代 | 合并后剩余的同类 Minor → 技术债务条目，pm 登记到 `progress.md` |

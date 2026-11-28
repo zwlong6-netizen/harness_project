@@ -10,8 +10,8 @@ version: v1.0.0
 date: 2026-05-11
 applies-to: [S2, G2, S3, S5, G3]
 depends-on:
-  - harness-conf/skills/solution-architect/tech-stack-baseline.md
-  - harness-conf/rules/02-deliverables.md
+  - .codebuddy/skills/tech-stack-baseline/SKILL.md
+  - .codebuddy/rules/02-deliverables.md
 ---
 
 # DDD+OOP 融合设计 · 架构师 Skill v1.0.0
@@ -545,7 +545,7 @@ public class AccountApplicationService {
 
 **目标**：为 Domain 层的仓储接口设计具体的持久化实现，确保 Domain 层不依赖任何框架。
 
-> **🔴 持久层硬约束（MUST）**：DAO/Infrastructure 层**必须且只能**使用 MyBatis（接口 + XML）实现持久化，**严禁**使用 JPA / Hibernate / Spring Data JDBC / Spring Data JPA。禁止使用 `@Entity` / `@Table` / `@Column` / `JpaRepository` / `CrudRepository` 等 JPA 相关注解和接口。违反此约束的设计文档一律打回。详见 `harness-conf/skills/developer/dao-mybatis-spec.md` 和 `harness-conf/skills/solution-architect/tech-stack-baseline.md §1 禁止项`。
+> **🔴 持久层硬约束（MUST）**：DAO/Infrastructure 层**必须且只能**使用 MyBatis（接口 + XML）实现持久化，**严禁**使用 JPA / Hibernate / Spring Data JDBC / Spring Data JPA。禁止使用 `@Entity` / `@Table` / `@Column` / `JpaRepository` / `CrudRepository` 等 JPA 相关注解和接口。违反此约束的设计文档一律打回。详见 `.codebuddy/skills/dao-mybatis-spec/SKILL.md` 和 `.codebuddy/skills/tech-stack-baseline/SKILL.md §1 禁止项`。
 
 **操作**：
 
