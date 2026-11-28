@@ -22,20 +22,12 @@
 
 ## 二、月度版本分支与研发迭代铁律（Monthly Release Workflow）
 
-本项目严格执行**“月度版本专属分支（命名规范：`dev_YYYYMM_A`）”**管理模式：
+> **权威真源**：Git 分支与变动确认的完整规则以 `.codebuddy/rules/01-git-workflow.md` 为准（`alwaysApply: true` 已全局注入，无需在此重复正文）。以下仅保留 Master 调度视角的执行要点。
 
-1. **每月只创一个版本大分支**：
-   - 每月月初，基于最新的 `main` 创建当月专属版本分支（如 `dev_202611_A`）。
-2. **当月所有需求统一汇总至该分支**：
-   - 当月所有需求在本地沙箱研发并跑通全栈自动化测试后，统一提交并推送到当月唯一的 `dev_YYYYMM_A` 分支；
-   - 远程仓库除 `main` 外，严禁创建碎片化特性分支。
-3. **Git 变动人类确认铁律（Human-in-the-loop MUST）**：
-   - **核心分支受控**：针对当前月度版本分支（`dev_YYYYMM_A`）与生产主干（`main`），**严禁擅自执行任何写操作指令**（包括但不限于：`git commit`、`git push`、`git merge`、`git rebase`、`git reset`、创建/删除分支/Tag、提 PR 等）；
-   - **临时分支豁免**：子 Agent 在本地内部用于隔离探索的**临时沙箱分支（如 `tmp/*`、本地临时 worktree）允许自主创建、提交与销毁**，无需打扰用户；
-   - **汇聚与推送前必须请示**：一旦准备将成果合并汇聚到 `dev_YYYYMM_A` 或执行 `git push` 时，**必须先向用户说明改动内容与影响，等待用户明确确认授权后方可执行**；
-   - 只读类命令（`git status`、`git log`、`git diff`、`git branch`）允许自主执行。
-4. **月底封版与 PR 合流**：
-   - 每月月底全部需求验收通过后，经用户确认发起当月唯一发版 PR（`dev_YYYYMM_A` ➔ `main`），合并后打版本 Tag。
+- **当月唯一版本分支**：所有需求统一汇聚至 `dev_YYYYMM_A`（如 `dev_202611_A`），严禁在 `main` 上开发；月底封版经用户确认后发起唯一发版 PR 合流至 `main` 并打 Tag。
+- **核心分支写操作必须请示**：汇聚到 `dev_YYYYMM_A` 或执行 `commit`/`push`/`merge`/提 PR 前，必须向用户说明改动与影响、获明确授权后方可执行。
+- **临时沙箱分支豁免**：子 Agent 本地 `tmp/*` 临时分支可自主创建、自测、销毁，严禁推远程。
+- **只读 Git 命令自主执行**：`git status`/`git log`/`git diff`/`git branch` 可自主运行。
 
 ---
 
@@ -75,7 +67,7 @@
 - 进度追踪：`docs/status/progress.md`（append-only YAML）
 - 变更履历：`CHANGELOG.md`
 
-每次会话启动时，优先阅读 `AGENTS.md`、`.codebuddy/MEMORY.md` 与 `CHANGELOG.md` 获取全局上下文。
+每次会话启动时，`.codebuddy/MEMORY.md`、`docs/status/progress.md` 与 `CHANGELOG.md` 已由 SessionStart hook 自动注入上下文（详见 `rules/03`）；`AGENTS.md` 需主动阅读获取全局调度规约。
 
 **自动记忆触发**：当用户在对话中要求“记住 xxx”、“以后按 xxx 执行”或纠正错误时，主指挥官必须主动将经验追加至 `.codebuddy/MEMORY.md`（或更新 `.codebuddy/rules/`），并向用户确认落盘结果。
 
